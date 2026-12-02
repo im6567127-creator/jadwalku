@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Catatan &amp; Ide · JadwalKu</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="nav"></div>
+    <main class="main">
+      <header class="section-head page-heading">
+        <a class="page-home-link" href="index.html" aria-label="Kembali ke beranda" title="Beranda">⌂</a>
+        <div>
+          <p class="greeting-label">RUANG PRIBADI</p>
+          <h1 class="screen-title">Catatan &amp; Ide</h1>
+          <p class="screen-subtitle">Simpan hal penting, rencana, dan inspirasi singkat.</p>
+        </div>
+        <button class="icon-button add-trigger" type="button" data-note-new aria-label="Tambah catatan">＋</button>
+      </header>
+
+      <section class="surface-card section notes-tools" aria-label="Cari dan filter catatan">
+        <label class="field">Cari catatan
+          <input id="note-search" type="search" placeholder="Cari judul atau isi...">
+        </label>
+        <div class="quick-filter" id="note-filters" role="group" aria-label="Filter tag">
+          <button class="filter-chip active" type="button" data-note-tag="" aria-pressed="true">Semua</button>
+          <button class="filter-chip" type="button" data-note-tag="Ide" aria-pressed="false">Ide</button>
+          <button class="filter-chip" type="button" data-note-tag="Kuliah" aria-pressed="false">Kuliah</button>
+          <button class="filter-chip" type="button" data-note-tag="Kerja" aria-pressed="false">Kerja</button>
+          <button class="filter-chip" type="button" data-note-tag="Bisnis" aria-pressed="false">Bisnis</button>
+          <button class="filter-chip" type="button" data-note-tag="Rencana" aria-pressed="false">Rencana</button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="notes-heading">
+        <div class="section-head">
+          <div><h2 id="notes-heading">Catatan tersimpan</h2><p id="notes-count">Memuat catatan...</p></div>
+          <button class="icon-action" type="button" data-note-new>＋ Catatan</button>
+        </div>
+        <div class="notes-list" id="notes-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="note-sheet" aria-labelledby="note-sheet-title">
+    <form class="sheet-inner" id="note-form">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div><h2 id="note-sheet-title">Catatan baru</h2><p>Tulis dengan singkat; kamu bisa mengubahnya kapan saja.</p></div>
+        <button class="sheet-close" type="button" data-close-sheet aria-label="Tutup">×</button>
+      </div>
+      <input id="note-id" type="hidden">
+      <label class="field">Judul
+        <input id="note-title" name="title" type="text" maxlength="120" placeholder="Contoh: Ide untuk proyek baru" required>
+      </label>
+      <label class="field">Catatan
+        <textarea id="note-content" name="content" rows="5" maxlength="5000" placeholder="Tulis ide, hal yang perlu diingat, atau langkah berikutnya..."></textarea>
+      </label>
+      <label class="field">Tag
+        <select id="note-tag" name="tag">
+          <option value="Ide">Ide</option>
+          <option value="Kuliah">Kuliah</option>
+          <option value="Kerja">Kerja</option>
+          <option value="Bisnis">Bisnis</option>
+          <option value="Rencana">Rencana</option>
+        </select>
+      </label>
+      <label class="check-field"><input id="note-pinned" name="pinned" type="checkbox"> Sematkan catatan di atas</label>
+      <p class="form-message" id="note-message" role="status" aria-live="polite"></p>
+      <div class="sheet-footer">
+        <button class="secondary-button" type="button" data-close-sheet>Batal</button>
+        <button class="primary-button" type="submit">Simpan</button>
+      </div>
+      <button class="danger-button section" type="button" id="delete-note" hidden>Hapus catatan</button>
+    </form>
+  </dialog>
+
+  <script src="./js/db.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/reminder.js"></script>
+  <script src="./js/catatan.js"></script>
+</body>
+</html>

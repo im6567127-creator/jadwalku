@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4F46E5">
+  <title>JadwalKu · Home</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="nav"></div>
+    <main class="main">
+      <header class="home-topbar">
+        <div class="home-brandbar">
+          <a class="home-brand" href="index.html" aria-label="JadwalKu, beranda">
+            <span class="home-brand-mark" aria-hidden="true">▦</span>
+            <span class="home-brand-copy">
+              <span class="home-brand-title">JadwalKu</span>
+              <span class="home-brand-subtitle">ruang hariKU</span>
+            </span>
+          </a>
+          <div class="top-actions">
+            <a class="icon-button top-action-notes" href="catatan.html" aria-label="Catatan" title="Catatan">✎</a>
+            <a class="icon-button top-action-settings" href="tentang.html" aria-label="Pengaturan" title="Pengaturan">⚙</a>
+          </div>
+        </div>
+        <div class="home-greeting-row">
+          <div class="home-greeting-copy">
+            <h1 id="greeting">Selamat pagi!</h1>
+            <p class="today-label" id="today-label"></p>
+          </div>
+          <span class="day-status-pill" id="day-status">Hari ini masih terbuka</span>
+        </div>
+      </header>
+
+      <section class="hero-card" aria-label="Ringkasan JadwalKu">
+        <p class="hero-kicker">Agenda aktif hari ini</p>
+        <p class="hero-count"><span id="today-count">0</span> jadwal</p>
+        <p class="hero-caption" id="today-caption">Satu langkah kecil bisa membuat hari lebih berarti.</p>
+        <div class="hero-summaries">
+          <div class="hero-summary"><span>Kas pribadi</span><b id="home-cash">Rp 0</b></div>
+          <div class="hero-summary"><span>Tabungan</span><b id="home-savings">Rp 0</b></div>
+          <div class="hero-summary"><span>Bisnis</span><b id="home-business">Rp 0</b></div>
+        </div>
+        <div class="hero-actions">
+          <a class="hero-action hero-action-schedule" href="jadwal.html#schedule-sheet"><span class="hero-action-icon" aria-hidden="true">▦</span><span>＋ Jadwal</span></a>
+          <a class="hero-action hero-action-finance" href="keuangan.html#finance-sheet"><span class="hero-action-icon" aria-hidden="true">↗</span><span>＋ Keuangan</span></a>
+          <a class="hero-action" href="tugas.html"><span class="hero-action-icon" aria-hidden="true">✓</span><span>Tugas</span></a>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Akses cepat">
+        <div class="section-head"><div><h2>Akses cepat</h2><p>Semua yang kamu perlukan, sekali sentuh.</p></div></div>
+        <div class="quick-grid">
+          <a class="quick-tile" href="jadwal.html?category=kuliah"><span class="tile-icon">✎</span><span>Kuliah</span></a>
+          <a class="quick-tile" href="jadwal.html?category=kerja"><span class="tile-icon">▣</span><span>Kerja</span></a>
+          <a class="quick-tile" href="bisnis.html"><span class="tile-icon">◇</span><span>Bisnis</span></a>
+          <a class="quick-tile" href="keuangan.html"><span class="tile-icon">↗</span><span>Keuangan</span></a>
+          <a class="quick-tile" href="keuangan.html#tabungan"><span class="tile-icon">◎</span><span>Tabungan</span></a>
+          <a class="quick-tile" href="tentang.html#reminders"><span class="tile-icon">♧</span><span>Pengingat</span></a>
+          <a class="quick-tile" href="#summary"><span class="tile-icon">▤</span><span>Ringkasan</span></a>
+          <a class="quick-tile" href="tentang.html#backup"><span class="tile-icon">⇧</span><span>Backup</span></a>
+          <a class="quick-tile" href="catatan.html"><span class="tile-icon">✎</span><span>Catatan &amp; Ide</span></a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="today-heading">
+        <div class="section-head">
+          <div><h2 id="today-heading">Jadwal hari ini</h2><p>Kuliah, kerja, bisnis, dan aktivitas lainnya.</p></div>
+          <a class="section-link" href="jadwal.html">Lihat semua</a>
+        </div>
+        <div class="schedule-list" id="today-schedule"></div>
+      </section>
+
+      <section class="surface-card section recap-panel" id="summary" data-recap aria-labelledby="recap-heading">
+        <div class="list-header">
+          <div><h2 class="section-title" id="recap-heading">Rekapan Bulanan &amp; Tahunan</h2><p class="greeting-label">Ringkasan pemasukan, tabungan, bisnis, dan jadwal.</p></div>
+        </div>
+        <label class="field">Pilih tahun<input type="number" min="2000" max="9999" step="1" data-recap-year></label>
+        <div class="summary-grid recap-totals" data-recap-total></div>
+        <div class="recap-month-list" data-recap-months></div>
+        <p class="form-message" data-recap-message role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="section" id="recent-activity-section" aria-labelledby="recent-heading">
+        <div class="section-head">
+          <div><h2 id="recent-heading">Aktivitas terbaru</h2><p>Perbarui status agenda dengan cepat.</p></div>
+        </div>
+        <div class="activity-list" id="recent-activity"></div>
+      </section>
+    </main>
+  </div>
+  <script src="./js/db.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/reminder.js"></script>
+  <script src="./js/recap.js"></script>
+  <script src="./js/index.js"></script>
+</body>
+</html>

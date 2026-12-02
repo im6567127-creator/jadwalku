@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Tabungan · JadwalKu</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="nav"></div>
+    <main class="main">
+      <header class="section-head page-heading">
+        <a class="page-home-link" href="index.html" aria-label="Kembali ke beranda" title="Beranda">⌂</a>
+        <div class="page-heading-copy"><p class="greeting-label">MODUL PENDUKUNG</p><h1 class="screen-title">Tabungan</h1><p class="screen-subtitle">Sedikit demi sedikit menuju tujuan.</p></div>
+        <button class="icon-button add-trigger" type="button" data-open-sheet="goal-sheet" aria-label="Buat target">＋</button>
+      </header>
+      <div class="confirmation-banner" id="savings-confirmation" role="status" aria-live="polite" hidden></div>
+      <section class="summary-grid" id="savings-summary" aria-label="Ringkasan tabungan"></section>
+      <section class="section">
+        <div class="list-header"><h2 class="section-title">Target tabungan</h2><button class="icon-action" type="button" data-open-sheet="goal-sheet">＋ Target baru</button></div>
+        <div class="goal-list" id="goal-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="goal-sheet">
+    <div class="sheet-inner">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><div><h2 id="goal-sheet-title">Target baru</h2><p>Buat tujuan tabungan yang ingin dicapai.</p></div><button class="sheet-close" type="button" data-close-sheet aria-label="Tutup">×</button></div>
+      <form id="goal-form">
+        <label class="field">Nama tujuan<input name="goalName" maxlength="80" required placeholder="Contoh: Dana darurat"></label>
+        <label class="field">Target (Rp)<input name="targetAmount" type="number" min="1" step="1" required></label>
+        <div class="sheet-footer"><button class="secondary-button" type="button" data-close-sheet>Batal</button><button class="primary-button" type="submit">Simpan tujuan</button></div>
+        <p class="form-message" id="goal-message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="mutation-sheet">
+    <div class="sheet-inner">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><div><h2 id="mutation-sheet-title">Mutasi tabungan</h2><p id="mutation-goal-name"></p></div><button class="sheet-close" type="button" data-close-sheet aria-label="Tutup">×</button></div>
+      <form id="mutation-form">
+        <input type="hidden" name="savingsId">
+        <label class="field">Jenis<select name="type"><option value="deposit">Setor</option><option value="withdraw">Tarik</option></select></label>
+        <div class="field-row"><label class="field">Jumlah (Rp)<input name="amount" type="number" min="1" step="1" required></label><label class="field">Tanggal<input name="date" type="date" required></label></div>
+        <label class="field">Catatan<input name="note" maxlength="160" placeholder="Opsional"></label>
+        <div class="sheet-footer"><button class="secondary-button" type="button" data-close-sheet>Batal</button><button class="primary-button" type="submit">Simpan mutasi</button></div>
+        <p class="form-message" id="mutation-message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+  <script src="./js/db.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/reminder.js"></script>
+  <script src="./js/tabungan.js"></script>
+</body>
+</html>

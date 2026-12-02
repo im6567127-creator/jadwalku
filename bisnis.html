@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Bisnis · JadwalKu</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="nav"></div>
+    <main class="main">
+      <header class="section-head page-heading">
+        <a class="page-home-link" href="index.html" aria-label="Kembali ke beranda" title="Beranda">⌂</a>
+        <div class="page-heading-copy"><p class="greeting-label">MODUL PENDUKUNG</p><h1 class="screen-title">Bisnis aktif</h1><p class="screen-subtitle">Pekerjaan, proyek, dan arus kas bisnismu.</p></div>
+        <button class="icon-button add-trigger" type="button" data-open-sheet="business-project-sheet" aria-label="Tambah proyek">＋</button>
+      </header>
+      <section class="summary-grid business-summary" id="business-summary" aria-label="Ringkasan bisnis"></section>
+
+      <section class="section">
+        <div class="list-header">
+          <div><h2 class="section-title">Agenda bisnis</h2><p class="greeting-label">Terhubung dengan jadwal harian</p></div>
+          <button class="icon-action" type="button" data-open-sheet="business-schedule-sheet">＋ Agenda</button>
+        </div>
+        <div class="schedule-list" id="business-schedules"></div>
+      </section>
+
+      <section class="section">
+        <div class="list-header">
+          <div><h2 class="section-title">Proyek berjalan</h2><p class="greeting-label">Pantau progres pekerjaan</p></div>
+          <button class="icon-action" type="button" data-open-sheet="business-project-sheet">＋ Proyek</button>
+        </div>
+        <div class="project-list" id="project-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="list-header">
+          <div><h2 class="section-title">Kas bisnis</h2><p class="greeting-label">Pemasukan dan biaya operasional</p></div>
+          <button class="icon-action" type="button" data-open-sheet="business-transaction-sheet">＋ Catat</button>
+        </div>
+        <div class="transaction-list" id="business-transactions"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="business-schedule-sheet">
+    <div class="sheet-inner">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><div><h2 id="business-schedule-title">Agenda bisnis</h2><p>Jadwal ini juga muncul di menu Jadwal.</p></div><button class="sheet-close" type="button" data-close-sheet aria-label="Tutup">×</button></div>
+      <form id="business-schedule-form">
+        <input type="hidden" name="id">
+        <label class="field">Nama pekerjaan<input name="title" maxlength="100" required placeholder="Contoh: Presentasi klien"></label>
+        <div class="field-row three"><label class="field">Tanggal<input name="date" type="date" required></label><label class="field">Mulai<input name="startTime" type="time" required></label><label class="field">Selesai<input name="endTime" type="time"></label></div>
+        <label class="field">Lokasi<input name="location" maxlength="120" placeholder="Opsional"></label>
+        <label class="field">Catatan<textarea name="notes" maxlength="500" placeholder="Detail pekerjaan"></textarea></label>
+        <label class="field">Pengingat<select name="reminderMinutes"><option value="10">10 menit sebelumnya</option><option value="0">Saat mulai</option><option value="15">15 menit sebelumnya</option><option value="">Tanpa pengingat</option></select></label>
+        <div class="sheet-footer"><button class="secondary-button" type="button" data-close-sheet>Batal</button><button class="primary-button" type="submit">Simpan agenda</button></div>
+        <button class="icon-action danger" type="button" id="business-schedule-delete" hidden>Hapus agenda</button>
+        <p class="form-message" id="business-schedule-message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="business-project-sheet">
+    <div class="sheet-inner">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><div><h2 id="project-sheet-title">Proyek baru</h2><p>Catat nilai, deadline, dan progres pekerjaan.</p></div><button class="sheet-close" type="button" data-close-sheet aria-label="Tutup">×</button></div>
+      <form id="project-form">
+        <input type="hidden" name="id">
+        <label class="field">Nama proyek<input name="projectName" maxlength="100" required></label>
+        <label class="field">Klien / tipe bisnis<input name="clientOrType" maxlength="100" required></label>
+        <div class="field-row"><label class="field">Status<select name="status"><option value="berjalan">Berjalan</option><option value="tertunda">Tertunda</option><option value="selesai">Selesai</option></select></label><label class="field">Progres (%)<input name="progress" type="number" min="0" max="100" step="1" value="0"></label></div>
+        <label class="field">Deadline<input name="deadline" type="date"></label>
+        <div class="field-row"><label class="field">Pendapatan (Rp)<input name="income" type="number" min="0" step="1" value="0"></label><label class="field">Biaya (Rp)<input name="expense" type="number" min="0" step="1" value="0"></label></div>
+        <label class="field">Catatan<textarea name="notes" maxlength="500"></textarea></label>
+        <div class="sheet-footer"><button class="secondary-button" type="button" data-close-sheet>Batal</button><button class="primary-button" type="submit">Simpan proyek</button></div>
+        <button class="icon-action danger" type="button" id="project-delete" hidden>Hapus proyek</button>
+        <p class="form-message" id="project-message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="business-transaction-sheet">
+    <div class="sheet-inner">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><div><h2 id="business-transaction-title">Catat kas bisnis</h2><p>Pisahkan arus kas bisnis dari keuangan pribadi.</p></div><button class="sheet-close" type="button" data-close-sheet aria-label="Tutup">×</button></div>
+      <form id="business-transaction-form">
+        <input type="hidden" name="id">
+        <label class="field">Jenis<select name="type"><option value="income">Pemasukan</option><option value="expense">Pengeluaran / modal</option></select></label>
+        <label class="field">Kategori<input name="category" maxlength="80" required placeholder="Operasional, proyek"></label>
+        <div class="field-row"><label class="field">Jumlah (Rp)<input name="amount" type="number" min="1" step="1" required></label><label class="field">Tanggal<input name="date" type="date" required></label></div>
+        <label class="field">Catatan<input name="note" maxlength="200"></label>
+        <div class="sheet-footer"><button class="secondary-button" type="button" data-close-sheet>Batal</button><button class="primary-button" type="submit">Simpan kas</button></div>
+        <button class="icon-action danger" type="button" id="business-transaction-delete" hidden>Hapus catatan</button>
+        <p class="form-message" id="business-transaction-message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+  <script src="./js/db.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/reminder.js"></script>
+  <script src="./js/bisnis.js"></script>
+</body>
+</html>

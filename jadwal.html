@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Jadwal · JadwalKu</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="nav"></div>
+    <main class="main">
+      <header class="section-head page-heading">
+        <a class="page-home-link" href="index.html" aria-label="Kembali ke beranda" title="Beranda">⌂</a>
+        <div class="page-heading-copy"><p class="greeting-label">JADWALKU</p><h1 class="screen-title">Jadwal harian</h1><p class="screen-subtitle" id="schedule-date-label"></p></div>
+        <button class="icon-button add-trigger" type="button" data-open-sheet="schedule-sheet" aria-label="Tambah jadwal">＋</button>
+      </header>
+      <div class="quick-filter" id="category-filters" role="group" aria-label="Filter kategori">
+        <button class="filter-chip active" type="button" data-category="" aria-pressed="true">Semua</button>
+        <button class="filter-chip" type="button" data-category="kuliah" aria-pressed="false">Kuliah</button>
+        <button class="filter-chip" type="button" data-category="kerja" aria-pressed="false">Kerja</button>
+        <button class="filter-chip" type="button" data-category="bisnis" aria-pressed="false">Bisnis</button>
+        <button class="filter-chip" type="button" data-category="lainnya" aria-pressed="false">Lainnya</button>
+      </div>
+      <div class="quick-filter" id="status-filters" role="group" aria-label="Filter status agenda">
+        <button class="filter-chip active" type="button" data-status="" aria-pressed="true">Semua status</button>
+        <button class="filter-chip" type="button" data-status="open" aria-pressed="false">Belum selesai</button>
+        <button class="filter-chip" type="button" data-status="done" aria-pressed="false">Selesai</button>
+      </div>
+      <label class="field inline-control">Pilih tanggal<input type="date" id="schedule-date-filter"></label>
+      <div class="list-header section"><h2 class="section-title">Agenda</h2><span class="greeting-label" id="schedule-count" role="status" aria-live="polite">0 agenda</span></div>
+      <div class="schedule-list" id="schedule-list"></div>
+      <button class="primary-button section" type="button" data-open-sheet="schedule-sheet">＋ Tambah jadwal</button>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="schedule-sheet">
+    <div class="sheet-inner">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><div><h2 id="schedule-sheet-title">Jadwal baru</h2><p id="schedule-sheet-description">Isi detail agenda dan pengingatnya.</p></div><button class="sheet-close" type="button" data-close-sheet aria-label="Tutup">×</button></div>
+      <form id="schedule-form">
+        <label class="field">Nama agenda<input name="title" maxlength="120" required placeholder="Contoh: Kelas desain"></label>
+        <label class="field">Kategori<select name="category"><option value="kuliah">Kuliah / belajar</option><option value="kerja">Kerja</option><option value="bisnis">Bisnis</option><option value="lainnya">Lainnya</option></select></label>
+        <div class="field-row three">
+          <label class="field">Tanggal<input name="date" type="date" required></label>
+          <label class="field">Mulai<input name="startTime" type="time" required></label>
+          <label class="field">Selesai<input name="endTime" type="time"></label>
+        </div>
+        <label class="field">Lokasi<input name="location" maxlength="120" placeholder="Lokasi atau tautan"></label>
+        <label class="field">Catatan<textarea name="notes" maxlength="5000" placeholder="Detail agenda"></textarea></label>
+        <label class="field">Pengingat<select name="reminderMinutes"><option value="10">10 menit sebelumnya</option><option value="0">Saat jadwal dimulai</option><option value="5">5 menit sebelumnya</option><option value="15">15 menit sebelumnya</option><option value="30">30 menit sebelumnya</option><option value="">Tanpa pengingat</option></select></label>
+        <div class="sheet-footer"><button class="secondary-button" type="button" data-close-sheet>Batal</button><button class="primary-button" type="submit">Simpan jadwal</button></div>
+        <button class="icon-action danger" type="button" id="schedule-delete" hidden>Hapus jadwal</button>
+        <p class="form-message" id="schedule-message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./js/db.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/reminder.js"></script>
+  <script src="./js/jadwal.js"></script>
+</body>
+</html>

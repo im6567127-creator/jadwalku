@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Tugas · JadwalKu</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="nav"></div>
+    <main class="main">
+      <header class="section-head page-heading">
+        <a class="page-home-link" href="index.html" aria-label="Kembali ke beranda" title="Beranda">⌂</a>
+        <div class="page-heading-copy"><p class="greeting-label">MODUL PENDUKUNG</p><h1 class="screen-title">Tugas</h1><p class="screen-subtitle">Pantau tenggat dan progres tugasmu.</p></div>
+        <button class="icon-button add-trigger" type="button" data-open-sheet="task-sheet" aria-label="Tambah tugas">＋</button>
+      </header>
+
+      <section class="summary-grid" id="task-summary" aria-label="Ringkasan tugas"></section>
+
+      <div class="quick-filter" id="task-status-filters" role="group" aria-label="Filter status tugas">
+        <button class="filter-chip active" type="button" data-status="" aria-pressed="true">Semua</button>
+        <button class="filter-chip" type="button" data-status="belum" aria-pressed="false">Belum dikerjakan</button>
+        <button class="filter-chip" type="button" data-status="selesai" aria-pressed="false">Selesai</button>
+      </div>
+      <label class="field inline-control">Kategori
+        <select id="task-category-filter">
+          <option value="">Semua kategori</option>
+          <option value="kuliah">Kuliah</option>
+          <option value="kerja">Kerja</option>
+          <option value="bisnis">Bisnis</option>
+          <option value="lainnya">Lainnya</option>
+        </select>
+      </label>
+
+      <div class="list-header section">
+        <h2 class="section-title">Daftar tugas</h2>
+        <span class="greeting-label" id="task-count" role="status" aria-live="polite">0 tugas</span>
+      </div>
+      <div class="schedule-list" id="task-list"></div>
+      <button class="primary-button section" type="button" data-open-sheet="task-sheet">＋ Tambah tugas</button>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="task-sheet">
+    <div class="sheet-inner">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><div><h2 id="task-sheet-title">Tugas baru</h2><p id="task-sheet-description">Catat detail dan tenggat pengumpulan.</p></div><button class="sheet-close" type="button" data-close-sheet aria-label="Tutup">×</button></div>
+      <form id="task-form">
+        <label class="field">Judul tugas<input name="title" maxlength="160" required placeholder="Contoh: Laporan praktikum"></label>
+        <label class="field">Mata pelajaran / kategori
+          <select name="category">
+            <option value="kuliah">Kuliah</option>
+            <option value="kerja">Kerja</option>
+            <option value="bisnis">Bisnis</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+        </label>
+        <div class="field-row">
+          <label class="field">Tanggal pengumpulan<input name="dueDate" type="date" required></label>
+          <label class="field">Waktu<input name="dueTime" type="time" required></label>
+        </div>
+        <label class="field">Pengingat
+          <select name="reminderMinutes">
+            <option value="10">10 menit sebelum tenggat</option>
+            <option value="60">1 jam sebelum tenggat</option>
+            <option value="1440">1 hari sebelum tenggat</option>
+            <option value="0">Saat tenggat</option>
+            <option value="">Tanpa pengingat</option>
+          </select>
+        </label>
+        <label class="field">Catatan<textarea name="notes" maxlength="5000" placeholder="Detail atau langkah pengerjaan"></textarea></label>
+        <div class="sheet-footer"><button class="secondary-button" type="button" data-close-sheet>Batal</button><button class="primary-button" type="submit">Simpan tugas</button></div>
+        <button class="icon-action danger" type="button" id="task-delete" hidden>Hapus tugas</button>
+        <p class="form-message" id="task-message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./js/db.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/reminder.js"></script>
+  <script src="./js/tugas.js"></script>
+</body>
+</html>
